@@ -9,7 +9,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  *
  * @link      https://github.com/coisa/facade
- * @copyright Copyright (c) 2022 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
+ * @copyright Copyright (c) 2022-2026 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
@@ -18,6 +18,8 @@ namespace CoiSA\Facade;
 use Closure;
 use CoiSA\Factory\ValueFactory;
 use CoiSA\Singleton\Singleton;
+
+use function call_user_func_array;
 
 trait FacadeTrait
 {
@@ -30,7 +32,7 @@ trait FacadeTrait
     {
         $closure = self::getClosure($method);
 
-        return \call_user_func_array($closure, $args);
+        return call_user_func_array($closure, $args);
     }
 
     public static function mock(object $mock): void

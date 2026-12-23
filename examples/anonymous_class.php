@@ -9,13 +9,15 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  *
  * @link      https://github.com/coisa/facade
- * @copyright Copyright (c) 2022 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
+ * @copyright Copyright (c) 2022-2026 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
 namespace CoiSA\Facade;
 
-require_once \dirname(__DIR__) . '/vendor/autoload.php';
+use function dirname;
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 class Example extends AbstractFacade
 {
@@ -26,7 +28,7 @@ class Example extends AbstractFacade
     }
 }
 
-$mockObject = new class() {
+$mockObject = new class {
     /**
      * Both "public" and "protected" are allowed here.
      * You MAY choose define a static or non-static method (anyone you pick will equally work).
