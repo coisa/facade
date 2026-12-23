@@ -53,7 +53,7 @@
     },
     "minimum-stability": "stable",
     "scripts": {
-        "analyse": "phpstan analyse",
+        "analyse": "phpstan analyse src",
         "check": [
             "@lint",
             "@test",
