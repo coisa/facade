@@ -9,7 +9,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  *
  * @link      https://github.com/coisa/facade
- * @copyright Copyright (c) 2022 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
+ * @copyright Copyright (c) 2022-2026 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
@@ -21,6 +21,12 @@ use Mockery\MockInterface;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
+/**
+ * @internal
+ *
+ * @covers \CoiSA\Facade\Facade
+ * @covers \CoiSA\Facade\FacadeTrait
+ */
 final class FacadeTest extends TestCase
 {
     protected function tearDown(): void
@@ -58,6 +64,4 @@ final class FacadeTest extends TestCase
     }
 }
 
-final class FixtureFacade extends AbstractFacade
-{
-}
+final class FixtureFacade extends AbstractFacade {}
