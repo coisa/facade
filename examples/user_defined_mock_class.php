@@ -45,8 +45,11 @@ class Example extends AbstractFacade
 
 class ExampleMock
 {
-    public function __construct(private string $prefix = '')
+    private string $prefix;
+
+    public function __construct(string $prefix = '')
     {
+        $this->prefix = $prefix;
     }
 
     public function test(): string
