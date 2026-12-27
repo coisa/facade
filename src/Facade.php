@@ -9,7 +9,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  *
  * @link      https://github.com/coisa/facade
- * @copyright Copyright (c) 2022 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
+ * @copyright Copyright (c) 2022-2026 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
@@ -19,22 +19,23 @@ use InvalidArgumentException;
 use Mockery;
 use Mockery\MockInterface;
 
+use function call_user_func;
+use function sprintf;
+
 final class Facade
 {
     /**
      * @private Prevent class instantiation.
      */
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * This method will create a mock object for the given class and return it.
      * It will also set the mock object as the handler for the static method calls of the given class.
      *
-     * @param string $class The class we want to mock static methods.
+     * @param string $class the class we want to mock static methods
      *
-     * @return MockInterface The mock object which will replace the static method calls of the given class.
+     * @return MockInterface the mock object which will replace the static method calls of the given class
      */
     public static function mock(string $class): MockInterface
     {
@@ -47,7 +48,7 @@ final class Facade
         }
 
         $mock = Mockery::mock(uniqid($class));
-        \call_user_func([$class, 'mock'], $mock);
+        call_user_func([$class, 'mock'], $mock);
 
         return $mock;
     }
