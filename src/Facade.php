@@ -20,7 +20,6 @@ use Mockery;
 use Mockery\MockInterface;
 
 use function call_user_func;
-use function sprintf;
 
 final class Facade
 {

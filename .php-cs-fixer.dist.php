@@ -28,5 +28,12 @@ return PhpCsFixer::create($paths, $header, [
         'import_constants' => false,
         'import_functions' => true,
     ],
+    'native_function_invocation' => [
+        'include' => ['@compiler_optimized'],
+        'scope'   => 'namespaced',
+        'strict'  => true,
+        // Preserve namespace fallback in Facade::mock() when formatting errors.
+        'exclude' => ['sprintf'],
+    ],
     'psr_autoloading' => ['dir' => __DIR__ . '/src'],
 ]);
