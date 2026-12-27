@@ -9,9 +9,11 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  *
  * @link      https://github.com/coisa/facade
- * @copyright Copyright (c) 2022 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
+ * @copyright Copyright (c) 2022-2026 Felipe Sayão Lobato Abreu <github@mentor.dev.br>
  * @license   https://opensource.org/licenses/MIT MIT License
  */
+
+use CoiSA\PhpCsFixer\PhpCsFixer;
 
 $paths = [
     __FILE__,
@@ -20,4 +22,18 @@ $paths = [
 
 $header = file_get_contents(__DIR__ . '/.docheader');
 
-return CoiSA\PhpCsFixer\PhpCsFixer::create($paths, $header);
+return PhpCsFixer::create($paths, $header, [
+    'global_namespace_import' => [
+        'import_classes'   => true,
+        'import_constants' => false,
+        'import_functions' => true,
+    ],
+    'native_function_invocation' => [
+        'include' => ['@compiler_optimized'],
+        'scope'   => 'namespaced',
+        'strict'  => true,
+        // Preserve namespace fallback in Facade::mock() when formatting errors.
+        'exclude' => ['sprintf'],
+    ],
+    'psr_autoloading' => ['dir' => __DIR__ . '/src'],
+]);
